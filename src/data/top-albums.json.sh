@@ -11,4 +11,6 @@ add_timestamp() {
         command jq --arg ts "$timestamp" '(. + {timestamp: $ts}) | '"$filter" "$@"
     fi
 }
-curl "https://ws.audioscrobbler.com/2.0/?method=user.gettopalbums&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&period=7day&limit=7&format=json" | add_timestamp .
+curl -fsS "https://ws.audioscrobbler.com/2.0/?method=user.gettopalbums&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&period=7day&limit=7&format=json" |
+    command jq -e 'if .error then error(.message) else . end' |
+    add_timestamp .
