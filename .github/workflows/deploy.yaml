@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/deploy.yaml
+      - scripts/build-cv.sh
+      - scripts/cv/**
       - src/**
       - observablehq.config.js
       - package.json
@@ -25,6 +27,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install CV build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc
+          mkdir -p "$RUNNER_TEMP/cv-bin"
+          curl -fsSL https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz -o "$RUNNER_TEMP/tectonic.tar.gz"
+          tar -xzf "$RUNNER_TEMP/tectonic.tar.gz" -C "$RUNNER_TEMP/cv-bin" tectonic
+          echo "$RUNNER_TEMP/cv-bin" >> "$GITHUB_PATH"
       - run: npm run build
         env:
           LASTFM_USERNAME: ${{ secrets.LASTFM_USERNAME }}

@@ -30,3 +30,293 @@
     background-position: 0% 50%;
   }
 }
+
+/* Account for the CV bar instead of the framework's default header. */
+html:has(.cv) {
+  scroll-padding-top: 0;
+}
+
+.cv {
+  --quiet: color-mix(in srgb, var(--theme-foreground) 76%, var(--theme-background));
+  --rule: 1px solid var(--theme-foreground-faintest);
+  --bar: 3.5rem;
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  scroll-margin-top: 2rem;
+  font: 1.0625rem/1.55 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.cv :is(a, button, summary, h2, h3) {
+  scroll-margin-top: calc(var(--bar) + 1.5rem);
+  text-underline-offset: 0.18em;
+}
+
+.cv :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--theme-foreground-focus);
+  outline-offset: 2px;
+}
+
+.cv-nav,
+.cv footer {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  font: 0.9375rem/1.4 var(--sans-serif);
+}
+
+.cv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--bar);
+  margin-top: -1rem;
+  background: var(--theme-background);
+  border-bottom: var(--rule);
+}
+
+.cv .cv-home {
+  font-size: 1rem;
+  margin-right: auto;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv .focus-gradient {
+    animation: none;
+  }
+}
+
+.cv-index {
+  position: relative;
+}
+
+.cv summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.cv summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cv-nav a,
+.cv footer a,
+.cv button:not([hidden]),
+.cv summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  width: fit-content;
+}
+
+.cv .cv-view,
+.cv footer a:last-child {
+  justify-content: end;
+}
+
+.cv-index summary::after {
+  content: "";
+  width: 0.35em;
+  height: 0.35em;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-0.1em) rotate(45deg);
+  margin-left: 0.55em;
+}
+
+.cv-index[open] summary::after {
+  transform: translateY(0.1em) rotate(225deg);
+}
+
+.cv-sections {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  background: var(--theme-background);
+  border: 1px solid var(--theme-foreground-fainter);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  padding: 0.25rem 1.25rem;
+  min-width: 9rem;
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cv-sections a {
+  color: var(--theme-foreground);
+  width: 100%;
+}
+
+.cv section {
+  margin-top: 3rem;
+  position: relative;
+}
+
+.cv h2 {
+  margin: 0 0 1.25rem;
+  font: 600 0.8125rem/1.5rem var(--sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.cv h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: inherit;
+  text-wrap: balance;
+}
+
+.cv section > div > h3:first-child {
+  margin-top: 0;
+}
+
+.cv section :is(p, ul) {
+  margin: 0.4rem 0 0;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+  text-wrap: pretty;
+}
+
+.cv section li + li,
+.cv-extra ul {
+  margin-top: 0.75rem;
+}
+
+.cv section p:has(> .cv-date) {
+  display: flex;
+  gap: 0 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.1rem;
+  line-height: 1.35;
+}
+
+.cv section :is(h3, p) + p:has(> .cv-date) {
+  margin-top: 0.45rem;
+}
+
+.cv section p strong {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.cv section li :is(strong, em) {
+  font: inherit;
+}
+
+.cv-date,
+.cv-source,
+.cv-school,
+.cv button,
+.cv-more summary {
+  color: var(--quiet);
+  font-family: var(--sans-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.cv-source,
+.cv-school {
+  display: block;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+.cv-date {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-work button {
+  position: absolute;
+  right: 0;
+  top: -10px;
+  text-decoration: underline var(--theme-foreground-fainter);
+}
+
+.cv-more {
+  margin-top: 0.5rem;
+}
+
+.cv-more summary::before {
+  content: "+";
+  margin-right: 0.5em;
+}
+
+.cv-more[open] summary::before {
+  content: "−";
+}
+
+.cv-citations li {
+  line-height: 1.35;
+}
+
+.cv .cv-citations li + li {
+  margin-top: 1.25rem;
+}
+
+.cv section li a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--theme-foreground-fainter);
+  text-decoration-thickness: 1px;
+}
+
+.cv :is(a, button, summary):hover {
+  color: var(--theme-foreground-focus);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+.cv footer {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: var(--rule);
+  justify-content: space-between;
+}
+
+@media (max-width: 42rem) {
+  .cv-nav {
+    gap: 0.75rem;
+  }
+
+  .cv section {
+    margin-top: 2rem;
+  }
+
+  .cv section p:has(> .cv-date) {
+    display: block;
+  }
+
+  .cv section p > .cv-date {
+    display: block;
+    margin-top: 0.15rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .cv-nav {
+    font-size: 0.875rem;
+    gap: 0.4rem;
+  }
+
+  .cv .cv-home {
+    font-size: 0.9375rem;
+  }
+}

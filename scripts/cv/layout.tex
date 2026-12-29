@@ -1,0 +1,48 @@
+% Based on the original Overleaf CV’s adaptation of Teresa Symons’s fed-res.cls.
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0.625in,footskip=22pt]{geometry}
+\usepackage{fontspec,enumitem,titlesec,needspace,xcolor}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\hypersetup{pdftitle={$title$}}
+\definecolor{ink}{HTML}{173B63}
+\definecolor{quiet}{gray}{0.3}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\small\color{quiet}\thepage}}
+\makeatother
+\setlist[itemize]{label={\small\textbullet},leftmargin=1.65em,itemsep=2pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\titleformat{\section}{\large\bfseries\raggedright}{}{0em}{}[{\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\newcommand{\cvorg}[2]{%
+  \par\addvspace{8pt}\Needspace{5\baselineskip}%
+  {\fontsize{11pt}{13pt}\selectfont\bfseries #1}\hfill\mbox{\color{quiet}#2}\par\nopagebreak}
+\newlength{\widthofdate}
+\newcommand{\dated}[2]{%
+  \settowidth{\widthofdate}{\textit{#2}}%
+  \parbox[t]{\dimexpr\linewidth-\widthofdate-1em\relax}{\raggedright #1\strut}%
+  \hfill{\color{quiet}\itshape #2}\par\nopagebreak}
+\newcommand{\cvrole}[2]{\addvspace{3pt}\dated{#1}{#2}}
+\setlist[itemize,1]{after=\vspace{4pt}}
+\newcommand{\cvcontext}[1]{\vspace{3pt}{\color{quiet}#1}\par\nopagebreak}
+\newcommand{\cvsubhead}[1]{\par\addvspace{8pt}\Needspace{4\baselineskip}\textit{#1}\par\nopagebreak}
+\newcommand{\entrysep}{3.5pt}
+\newenvironment{talks}{\fontsize{9.5pt}{11pt}\selectfont\renewcommand{\entrysep}{2.5pt}}{}
+\newcommand{\cvitem}[1]{%
+  \par\addvspace{\entrysep}\begingroup\interlinepenalty=10000
+  \hangindent=1.5em #1\par\endgroup}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+  {\LARGE\textbf{\MakeUppercase{$title$}}} \\[3pt]
+  $contact$
+\end{center}
+$body$
+\end{document}

@@ -6,6 +6,7 @@
 # Observable
 .DS_Store
 /dist/
+/src/cv.pdf
 node_modules/
 yarn-error.log
 
