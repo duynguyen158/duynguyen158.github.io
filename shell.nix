@@ -5,6 +5,8 @@ in
 pkgs.mkShellNoCC {
   packages = with pkgs; [
     nodejs_22
+    pandoc
+    tectonic
     uv
   ];
 }
